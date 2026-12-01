@@ -1,0 +1,408 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{environ}
+\usepackage{tikz}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+
+% Solutions are hidden unless \showsolutions is defined; final_key.tex does
+% this and then inputs this file, producing the answer key as a separate PDF.
+\newif\ifsolutions
+\ifdefined\showsolutions\solutionstrue\fi
+
+\NewEnviron{solution}{%
+  \ifsolutions
+    \par{\color{blue!55!black}\textbf{Solution.} \BODY\par}%
+  \fi}
+
+\newcommand{\points}[1]{(#1 points)}
+\newcommand{\workspace}{\vfill\newpage}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+  {\large\bfseries MATH 15200: Calculus II}\\
+  {\large\bfseries Final Exam}\\[0.3em]
+  Tuesday, December 8, 2026
+\end{center}
+
+\vspace{0.25em}
+\hrule
+\vspace{1.5em}
+
+\textbf{Name:} \rule{4in}{0.4pt}
+
+\ifsolutions
+  \begin{center}
+    {\color{blue!55!black}\large\bfseries ANSWER KEY}
+  \end{center}
+\fi
+
+\vspace{0.8em}
+
+\textbf{Instructions.} You have 120 minutes. No notes, books, calculators,
+phones, or other electronic devices are allowed. Show all of your work and
+justify your answers; a correct answer without supporting work may not receive
+full credit. Give exact answers (such as $\tfrac{\sqrt{2}}{3}$ or $5\pi$), not
+decimal approximations. The last page is extra space. If you run out of room
+on a problem, you may continue your answer there; if you do, write on that
+problem's page that your answer continues on the last page, and label your
+work on the last page with the problem number.
+
+\vspace{0.8em}
+
+\begin{center}\setlength{\tabcolsep}{40pt}
+\textbf{Trigonometric identities:} \\[10pt]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+  $\bullet \sin^2x+\cos^2x=1$ & $\bullet \tan^2x+1=\sec^2x$\\
+  $\bullet \sin2x=2\sin x\cos x$ & $\bullet \cos2x=2\cos^2x-1=1-2\sin^2x$
+\end{tabular}
+\end{center}
+
+\vfill
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{|c|c|p{1in}|}
+    \hline
+    \textbf{Problem} & \textbf{Points} & \textbf{Score} \\
+    \hline
+    1 & 10 (+5) & \\ \hline
+    2 & 15 & \\ \hline
+    3 & 20 & \\ \hline
+    4 & 10 & \\ \hline
+    5 & 10 & \\ \hline
+    6 & 10 & \\ \hline
+    7 & 10 & \\ \hline
+    8 & 15 (+5) & \\ \hline
+    \textbf{Total} & 100 & \\ \hline
+  \end{tabular}
+\end{center}
+
+\vfill
+\newpage
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item (10 points, plus 5 points extra credit)
+    \begin{enumerate}[label=(\alph*)]
+      \item \points{10} Prove directly from the $\varepsilon$--$\delta$
+        definition that
+        \[
+          \lim_{x\to 2}\bigl(x^2+3x\bigr)=10.
+        \]
+
+        \begin{solution}
+          Let $\varepsilon>0$ and set $\delta=\min\{1,\varepsilon/8\}$.
+          Suppose $0<|x-2|<\delta$. Since $|x-2|<1$, we have $1<x<3$, so
+          $6<x+5<8$ and $|x+5|<8$. Therefore
+          \[
+            \bigl|(x^2+3x)-10\bigr|=|x-2|\,|x+5|\le 8|x-2|<8\delta\le\varepsilon.
+          \]
+        \end{solution}
+        \vfill
+
+      \item (5 points, extra credit) Prove directly from the
+        $\varepsilon$--$\delta$ definition that
+        \[
+          \lim_{x\to 0}x\sin\Bigl(\frac1x\Bigr)=0.
+        \]
+
+        \begin{solution}
+          Let $\varepsilon>0$ and set $\delta=\varepsilon$. Suppose
+          $0<|x|<\delta$. Since $|\sin\theta|\le1$ for every $\theta$,
+          \[
+            \Bigl|x\sin\Bigl(\frac1x\Bigr)-0\Bigr|
+            =|x|\,\Bigl|\sin\Bigl(\frac1x\Bigr)\Bigr|\le|x|<\delta=\varepsilon.
+          \]
+        \end{solution}
+        \vfill
+    \end{enumerate}
+    \newpage
+
+  \item \points{15}
+    Let $f(x)=\dfrac{1}{1+x^2}$ on $[0,1]$, and let
+    $P=\{0,\tfrac12,1\}$.
+    \begin{enumerate}[label=(\alph*)]
+      \item \points{10} Compute the lower sum $L_f(P)$ and the upper sum
+        $U_f(P)$.
+
+        \begin{solution}
+          Each subinterval has length $\tfrac12$. Since $f$ is decreasing on
+          $[0,1]$, its minimum on each subinterval is at the right endpoint
+          and its maximum is at the left endpoint. Since $f(0)=1$,
+          $f(\tfrac12)=\tfrac45$, and $f(1)=\tfrac12$,
+          \[
+            L_f(P)=\frac12\Bigl(\frac45+\frac12\Bigr)=\frac{13}{20},
+            \qquad
+            U_f(P)=\frac12\Bigl(1+\frac45\Bigr)=\frac{9}{10}.
+          \]
+        \end{solution}
+        \vfill
+
+      \item \points{5} Use part (a) to show that
+        \( \frac{13}{5}\le\pi\le\frac{18}{5}\).
+
+        \begin{solution}
+          Since $\frac{d}{dx}\arctan x=\frac{1}{1+x^2}$, the Fundamental
+          Theorem of Calculus gives
+          \[
+            \int_0^1\frac{dx}{1+x^2}=\arctan1-\arctan0=\frac\pi4.
+          \]
+          The integral lies between every lower sum and every upper sum, so
+          $\frac{13}{20}\le\frac\pi4\le\frac{9}{10}$. Multiplying by $4$
+          gives $\frac{13}{5}\le\pi\le\frac{18}{5}$.
+        \end{solution}
+        \vfill
+    \end{enumerate}
+    \newpage
+
+  \item \points{20}
+    For $-\frac\pi2\le x\le\frac\pi2$, let
+    \(
+      F(x)=\int_0^{\sin x}\sqrt{1-t^2}\,dt.
+    \)
+    \begin{enumerate}[label=(\alph*)]
+      \item \points{10} Compute $F'(x)$.
+
+        \begin{solution}
+          Let $G(u)=\int_0^u\sqrt{1-t^2}\,dt$ for $-1\le u\le1$. The
+          integrand is continuous on $[-1,1]$, so by the Fundamental Theorem
+          of Calculus, $G'(u)=\sqrt{1-u^2}$. Since $F(x)=G(\sin x)$, the
+          chain rule gives
+          \[
+            F'(x)=\sqrt{1-\sin^2x}\cdot\cos x=|\cos x|\cos x=\cos^2x,
+          \]
+          because $\cos x\ge0$ for $-\frac\pi2\le x\le\frac\pi2$.
+        \end{solution}
+        \vfill
+
+      \item \points{5} Find a formula for $F(x)$ that does not involve an
+        integral.
+
+        \begin{solution}
+          Since $\cos^2x=\frac12(1+\cos2x)$, the function
+          $\frac x2+\frac14\sin2x$ has derivative $\cos^2x$. Two functions
+          with the same derivative on an interval differ by a constant, so
+          $F(x)=\frac x2+\frac14\sin2x+C$. Since
+          $F(0)=\int_0^0\sqrt{1-t^2}\,dt=0$, we get $C=0$, so
+          \[
+            F(x)=\frac x2+\frac14\sin2x.
+          \]
+        \end{solution}
+        \vfill
+
+      \item \points{5} Evaluate
+        \[
+          \int_0^1\sqrt{1-t^2}\,dt.
+        \]
+
+        \begin{solution}
+          Since $\sin\frac\pi2=1$, the integral is $F\bigl(\frac\pi2\bigr)$:
+          \[
+            \int_0^1\sqrt{1-t^2}\,dt=F\Bigl(\frac\pi2\Bigr)
+            =\frac\pi4+\frac14\sin\pi=\frac\pi4.
+          \]
+          (This is the area of a quarter of the unit disk, as it should be.)
+        \end{solution}
+        \vfill
+    \end{enumerate}
+    \newpage
+
+  \item \points{10}
+    Find the area of the region enclosed by the curves $x=y^2$ and
+    $x=y+2$.
+
+    \begin{solution}
+      The curves meet where $y^2=y+2$, that is, $(y-2)(y+1)=0$, so at
+      $y=-1$ and $y=2$ (the points $(1,-1)$ and $(4,2)$). For $-1<y<2$, the
+      line is to the right of the parabola (at $y=0$: $2>0$). Integrating in
+      $y$,
+      \[
+        A=\int_{-1}^{2}\bigl(y+2-y^2\bigr)\,dy
+         =\Bigl[\frac{y^2}{2}+2y-\frac{y^3}{3}\Bigr]_{-1}^{2}
+         =\frac{10}{3}-\Bigl(-\frac76\Bigr)=\frac92.
+      \]
+      (Integrating in $x$ also works, but needs two integrals:
+      $\int_0^1 2\sqrt x\,dx+\int_1^4\bigl(\sqrt x-(x-2)\bigr)\,dx
+      =\frac43+\frac{19}{6}=\frac92$.)
+    \end{solution}
+    \workspace
+
+  \item \points{10}
+    \begin{enumerate}[label=(\alph*)]
+      \item \points{5} Using the definition
+        \(
+          \ln x=\int_1^x\frac{dt}{t},
+        \)
+        prove that $\ln x\le x-1$ for all $x\ge1$.
+
+        \begin{solution}
+          Let $x\ge1$. For $1\le t\le x$ we have $\frac1t\le1$, so (as in
+          Homework~2, Problem~2)
+          \[
+            \ln x=\int_1^x\frac{dt}{t}\le\int_1^x1\,dt=x-1.
+          \]
+        \end{solution}
+        \vfill
+
+      \item \points{5} Use part (a) to show that for every positive integer
+        $n$,
+        \[
+          \Bigl(1+\frac1n\Bigr)^n\le e.
+        \]
+
+        \begin{solution}
+          Apply part (a) with $x=1+\frac1n\ge1$: $\ln\bigl(1+\frac1n\bigr)\le\frac1n$.
+          Hence
+          \[
+            \ln\Bigl(1+\frac1n\Bigr)^n=n\ln\Bigl(1+\frac1n\Bigr)
+            \le n\cdot\frac1n=1=\ln e.
+          \]
+          Since the exponential function is increasing, applying it to both
+          sides gives $\bigl(1+\frac1n\bigr)^n\le e$.
+        \end{solution}
+        \vfill
+    \end{enumerate}
+    \newpage
+
+  \item \points{10}
+    Evaluate
+    \[
+      \int_0^1x\arctan x\,dx.
+    \]
+
+    \begin{solution}
+      Integrate by parts with $u=\arctan x$ and $dv=x\,dx$, so
+      $du=\dfrac{dx}{1+x^2}$ and $v=\dfrac{x^2}{2}$:
+      \[
+        \int_0^1x\arctan x\,dx
+        =\Bigl[\frac{x^2}{2}\arctan x\Bigr]_0^1
+          -\frac12\int_0^1\frac{x^2}{1+x^2}\,dx
+        =\frac\pi8-\frac12\int_0^1\Bigl(1-\frac{1}{1+x^2}\Bigr)dx.
+      \]
+      Since $\int_0^1\bigl(1-\frac{1}{1+x^2}\bigr)dx
+      =\bigl[x-\arctan x\bigr]_0^1=1-\frac\pi4$,
+      \[
+        \int_0^1x\arctan x\,dx=\frac\pi8-\frac12+\frac\pi8
+        =\frac\pi4-\frac12.
+      \]
+      (Choosing $v=\frac{x^2+1}{2}$ instead makes the remaining integral
+      $\frac12\int_0^1dx$ directly.)
+    \end{solution}
+    \workspace
+
+  \item \points{10}
+    Evaluate
+    \[
+      \int_0^1\sqrt{2x-x^2}\,dx.
+    \]
+
+    \begin{solution}
+      Completing the square, $2x-x^2=1-(x-1)^2$. Let $u=x-1$, so $du=dx$;
+      the bounds become $-1$ and $0$:
+      \[
+        \int_0^1\sqrt{2x-x^2}\,dx=\int_{-1}^{0}\sqrt{1-u^2}\,du.
+      \]
+      Let $u=\sin\theta$ with $-\frac\pi2\le\theta\le0$, so
+      $du=\cos\theta\,d\theta$, and $\sqrt{1-u^2}=\cos\theta$ since
+      $\cos\theta\ge0$ on this interval. Then
+      \[
+        \int_{-1}^{0}\sqrt{1-u^2}\,du=\int_{-\pi/2}^{0}\cos^2\theta\,d\theta
+        =\frac12\Bigl[\theta+\frac12\sin2\theta\Bigr]_{-\pi/2}^{0}
+        =\frac12\cdot\frac\pi2=\frac\pi4.
+      \]
+      (Check: $y=\sqrt{2x-x^2}$ is the upper half of the circle
+      $(x-1)^2+y^2=1$, and the region under it for $0\le x\le1$ is a quarter
+      of a disk of radius $1$.)
+    \end{solution}
+    \workspace
+
+  \item (15 points, plus 5 points extra credit)
+    For $b>1$, let $R_b$ be the region bounded by the curve
+    $y=\dfrac{1}{\sqrt{x(x+1)}}$, the $x$-axis, and the lines $x=1$ and
+    $x=b$ (see the figure).
+
+    \begin{center}
+      \begin{tikzpicture}[x=1.3cm, y=3cm,
+          declare function={g(\x)=1/sqrt(\x*(\x+1));}]
+        \fill[gray!15] (1,0) -- plot[domain=1:3.5, samples=60] (\x,{g(\x)})
+          -- (3.5,0) -- cycle;
+        \draw[->] (-0.2,0) -- (5.6,0) node[right] {$x$};
+        \draw[->] (0,-0.1) -- (0,1.25) node[above] {$y$};
+        \draw[thick] plot[domain=0.55:5.3, samples=80] (\x,{g(\x)});
+        \node at (4.4,0.55) {$y=\dfrac{1}{\sqrt{x(x+1)}}$};
+        \draw (1,0) -- (1,{g(1)});
+        \draw (3.5,0) -- (3.5,{g(3.5)});
+        \node[below] at (1,0) {$1$};
+        \node[below] at (3.5,0) {$b$};
+        \node at (2.1,0.22) {$R_b$};
+      \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[label=(\alph*)]
+      \item \points{10} Find the volume $V(b)$ of the solid formed by
+        revolving $R_b$ about the $x$-axis.
+
+        \begin{solution}
+          By the disk method,
+          \[
+            V(b)=\pi\int_1^b\Bigl(\frac{1}{\sqrt{x(x+1)}}\Bigr)^2dx
+                =\pi\int_1^b\frac{dx}{x(x+1)}.
+          \]
+          Write $\dfrac{1}{x(x+1)}=\dfrac Ax+\dfrac{B}{x+1}$. Then
+          $1=A(x+1)+Bx$; setting $x=0$ gives $A=1$, and setting $x=-1$ gives
+          $B=-1$. Hence
+          \[
+            V(b)=\pi\int_1^b\Bigl(\frac1x-\frac{1}{x+1}\Bigr)dx
+                =\pi\Bigl[\ln x-\ln(x+1)\Bigr]_1^b
+                =\pi\bigl(\ln b-\ln(b+1)+\ln2\bigr)
+                =\pi\ln\frac{2b}{b+1}.
+          \]
+        \end{solution}
+        \vspace{\stretch{2}}
+
+      \item \points{5} Find $\displaystyle\lim_{b\to\infty}V(b)$.
+
+        \begin{solution}
+          Since $\dfrac{2b}{b+1}=\dfrac{2}{1+1/b}\to2$ as $b\to\infty$ and
+          $\ln$ is continuous,
+          \[
+            \lim_{b\to\infty}V(b)=\pi\ln2.
+          \]
+        \end{solution}
+        \vfill
+
+      \item (5 points, extra credit) Show that the area of $R_b$ grows
+        without bound as $b\to\infty$.
+
+        \begin{solution}
+          For $x\ge1$, $x(x+1)\le(x+1)^2$, so $\sqrt{x(x+1)}\le x+1$ and
+          $\dfrac{1}{\sqrt{x(x+1)}}\ge\dfrac{1}{x+1}$. Hence
+          \[
+            \text{Area}(R_b)=\int_1^b\frac{dx}{\sqrt{x(x+1)}}
+            \ge\int_1^b\frac{dx}{x+1}=\ln\frac{b+1}{2},
+          \]
+          which grows without bound as $b\to\infty$, since $\ln$ is
+          unbounded above. (So the unbounded region has infinite area, yet
+          revolving it gives a solid of finite volume $\pi\ln2$.)
+        \end{solution}
+        \vfill
+    \end{enumerate}
+    \newpage
+\end{enumerate}
+
+\begin{center}
+  {\Large\bfseries Extra Space}\\[0.3em]
+  \noindent\rule{\linewidth}{0.4pt}
+\end{center}
+
+\end{document}
