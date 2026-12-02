@@ -1,0 +1,648 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{environ}
+\usepackage{xcolor}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+
+% Solutions are hidden unless \showsolutions is defined; final_review_key.tex
+% does this and then inputs this file, producing the solutions as a separate PDF.
+\newif\ifsolutions
+\ifdefined\showsolutions\solutionstrue\fi
+
+\NewEnviron{solution}{%
+  \ifsolutions
+    \par{\color{blue!55!black}\textbf{Solution.} \BODY\par}%
+  \fi}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries MATH 15200: Calculus II}\\
+  {\large\bfseries Final Exam Review Problems}
+  \ifsolutions\\[0.3em]{\color{blue!55!black}\large\bfseries SOLUTIONS}\fi
+\end{center}
+
+\vspace{0.25em}
+\hrule
+\vspace{0.8em}
+
+% Formulas go here
+
+\vspace{0.5em}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1.25em]
+  \item Solve $4^x-3\cdot2^x+2=0$.
+
+    \begin{solution}
+      Let $u=2^x$, so $4^x=(2^x)^2=u^2$. The equation becomes
+      $u^2-3u+2=0$, that is, $(u-1)(u-2)=0$. So $2^x=1$ or $2^x=2$, and
+      the solutions are $x=0$ and $x=1$.
+    \end{solution}
+
+  \item Using the $\varepsilon$--$\delta$ definition, prove that
+    $\displaystyle\lim_{x\to3}(4x-5)=7$.
+
+    \begin{solution}
+      Let $\varepsilon>0$, and set $\delta=\frac\varepsilon4$. If
+      $0<|x-3|<\delta$, then
+      \[
+        \bigl|(4x-5)-7\bigr|=|4x-12|=4|x-3|<4\delta=\varepsilon.
+      \]
+      Hence $\displaystyle\lim_{x\to3}(4x-5)=7$.
+    \end{solution}
+
+  \item Find the area of the region enclosed by $y=x^2$ and $y=4x-x^2$.
+
+    \begin{solution}
+      The curves meet when $x^2=4x-x^2$, that is, $2x(x-2)=0$, so at
+      $x=0$ and $x=2$. On $[0,2]$ we have $4x-x^2\ge x^2$ (for instance, at
+      $x=1$, $3\ge1$). Hence
+      \[
+        A=\int_0^2\bigl(4x-x^2-x^2\bigr)\,dx
+        =\Bigl[2x^2-\frac{2x^3}{3}\Bigr]_0^2=8-\frac{16}{3}=\frac83.
+      \]
+    \end{solution}
+
+  \item Evaluate:
+    \begin{enumerate}[label=(\alph*)]
+      \item $\displaystyle\int x^2e^{-x}\,dx$
+      \item $\displaystyle\int\arctan x\,dx$
+      \item $\displaystyle\int(\ln x)^2\,dx$
+      \item $\displaystyle\int_1^e\frac{\ln x}{x^2}\,dx$
+    \end{enumerate}
+
+    \begin{solution}
+      \begin{enumerate}[label=(\alph*)]
+        \item With $u=x^2$, $dv=e^{-x}\,dx$, and then $u=2x$,
+          $dv=e^{-x}\,dx$:
+          \[
+            \int x^2e^{-x}\,dx=-x^2e^{-x}+\int2xe^{-x}\,dx
+            =-x^2e^{-x}-2xe^{-x}+\int2e^{-x}\,dx
+            =-e^{-x}\bigl(x^2+2x+2\bigr)+C.
+          \]
+        \item With $u=\arctan x$, $dv=dx$, so $du=\frac{dx}{1+x^2}$ and
+          $v=x$:
+          \[
+            \int\arctan x\,dx=x\arctan x-\int\frac{x}{1+x^2}\,dx
+            =x\arctan x-\frac12\ln\bigl(1+x^2\bigr)+C.
+          \]
+        \item With $u=(\ln x)^2$, $dv=dx$, so $du=\frac{2\ln x}{x}\,dx$
+          and $v=x$; then $\int\ln x\,dx=x\ln x-x$ (by parts with
+          $u=\ln x$, $dv=dx$):
+          \[
+            \int(\ln x)^2\,dx=x(\ln x)^2-2\int\ln x\,dx
+            =x(\ln x)^2-2x\ln x+2x+C.
+          \]
+        \item With $u=\ln x$, $dv=x^{-2}\,dx$, so $du=\frac{dx}{x}$ and
+          $v=-\frac1x$:
+          \[
+            \int_1^e\frac{\ln x}{x^2}\,dx
+            =\Bigl[-\frac{\ln x}{x}\Bigr]_1^e+\int_1^e\frac{dx}{x^2}
+            =-\frac1e+\Bigl[-\frac1x\Bigr]_1^e
+            =-\frac1e-\frac1e+1=1-\frac2e.
+          \]
+      \end{enumerate}
+    \end{solution}
+
+  \item Find a function $f$ and a number $a$ such that
+    \(\displaystyle
+      6+\int_a^x\frac{f(t)}{t^2}\,dt=2\sqrt x\qquad\text{for all }x>0.
+    \)
+
+    \begin{solution}
+      Differentiating both sides with the Fundamental Theorem of Calculus,
+      \[
+        \frac{f(x)}{x^2}=\frac{1}{\sqrt x},\qquad\text{so}\qquad
+        f(x)=x^{3/2}.
+      \]
+      Setting $x=a$ makes the integral zero, so $6=2\sqrt a$, which gives
+      $a=9$.
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+9}}$.
+
+    \begin{solution}
+      Let $x=3\tan\theta$ with $-\frac\pi2<\theta<\frac\pi2$. Then
+      $dx=3\sec^2\theta\,d\theta$ and
+      $\sqrt{x^2+9}=3\sqrt{\tan^2\theta+1}=3\sec\theta$, because
+      $\sec\theta>0$. So
+      \[
+        \int\frac{dx}{x^2\sqrt{x^2+9}}
+        =\int\frac{3\sec^2\theta}{9\tan^2\theta\cdot3\sec\theta}\,d\theta
+        =\frac19\int\frac{\cos\theta}{\sin^2\theta}\,d\theta
+        =-\frac{1}{9\sin\theta}+C.
+      \]
+      From a right triangle with opposite side $x$ and adjacent side $3$,
+      $\sin\theta=\dfrac{x}{\sqrt{x^2+9}}$, so the answer is
+      \[
+        -\frac{\sqrt{x^2+9}}{9x}+C.
+      \]
+    \end{solution}
+
+  \item Compute $\displaystyle\int_0^2x^2\,dx$ directly as a limit of right
+    Riemann sums. You may use
+    $\displaystyle\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6}$.
+
+    \begin{solution}
+      Divide $[0,2]$ into $n$ pieces of width $\Delta x=\frac2n$, with right
+      endpoints $x_k=\frac{2k}{n}$. Then
+      \[
+        R_n=\sum_{k=1}^n\Bigl(\frac{2k}{n}\Bigr)^2\cdot\frac2n
+        =\frac{8}{n^3}\sum_{k=1}^nk^2
+        =\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}
+        =\frac43\Bigl(1+\frac1n\Bigr)\Bigl(2+\frac1n\Bigr).
+      \]
+      As $n\to\infty$, this tends to $\frac43\cdot2=\frac83$. So
+      $\displaystyle\int_0^2x^2\,dx=\frac83$.
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{5x+1}{(x-1)(x+2)}\,dx$.
+
+    \begin{solution}
+      Write $\dfrac{5x+1}{(x-1)(x+2)}=\dfrac{A}{x-1}+\dfrac{B}{x+2}$, so
+      $5x+1=A(x+2)+B(x-1)$. Setting $x=1$ gives $6=3A$, so $A=2$. Setting
+      $x=-2$ gives $-9=-3B$, so $B=3$. Hence
+      \[
+        \int\frac{5x+1}{(x-1)(x+2)}\,dx
+        =\int\Bigl(\frac{2}{x-1}+\frac{3}{x+2}\Bigr)\,dx
+        =2\ln|x-1|+3\ln|x+2|+C.
+      \]
+    \end{solution}
+
+  \item Let $R$ be the region enclosed by $y=\sqrt x$, $y=0$, and $x=4$.
+    Find the volume of the solid formed by revolving $R$ about
+    \begin{enumerate}[label=(\alph*)]
+      \item the $x$-axis;
+      \item the $y$-axis;
+      \item the line $x=4$.
+    \end{enumerate}
+
+    \begin{solution}
+      \begin{enumerate}[label=(\alph*)]
+        \item By disks,
+          $\displaystyle V=\int_0^4\pi\bigl(\sqrt x\bigr)^2\,dx
+          =\pi\int_0^4x\,dx=8\pi$.
+        \item By shells, with radius $x$ and height $\sqrt x$,
+          \[
+            V=\int_0^42\pi x\sqrt x\,dx=2\pi\Bigl[\frac25x^{5/2}\Bigr]_0^4
+            =2\pi\cdot\frac{64}{5}=\frac{128\pi}{5}.
+          \]
+        \item By shells, with radius $4-x$ and height $\sqrt x$,
+          \[
+            V=\int_0^42\pi(4-x)\sqrt x\,dx
+            =2\pi\Bigl[\frac83x^{3/2}-\frac25x^{5/2}\Bigr]_0^4
+            =2\pi\Bigl(\frac{64}{3}-\frac{64}{5}\Bigr)=\frac{256\pi}{15}.
+          \]
+          (Alternatively, by disks in $y$: for $0\le y\le2$ the disk has
+          radius $4-y^2$, and
+          $\pi\int_0^2(4-y^2)^2\,dy=\pi\bigl(32-\frac{64}{3}+\frac{32}{5}\bigr)
+          =\frac{256\pi}{15}$.)
+      \end{enumerate}
+    \end{solution}
+
+  \item Differentiate:
+    \begin{enumerate}[label=(\alph*)]
+      \item $\displaystyle\ln\biggl(\frac{(x^2+1)^3\sqrt{x-1}}{(x+2)^4}\biggr)$
+      \item $\log_3\bigl(x^2+1\bigr)$
+      \item $x^{\sin x}$
+      \item $x^{\ln x}$
+    \end{enumerate}
+
+    \begin{solution}
+      \begin{enumerate}[label=(\alph*)]
+        \item First use the laws of logarithms: the function is
+          $3\ln(x^2+1)+\frac12\ln(x-1)-4\ln(x+2)$. Its derivative is
+          \[
+            \frac{6x}{x^2+1}+\frac{1}{2(x-1)}-\frac{4}{x+2}.
+          \]
+        \item Since $\log_3u=\dfrac{\ln u}{\ln3}$, the derivative is
+          $\dfrac{2x}{(x^2+1)\ln3}$.
+        \item Write $x^{\sin x}=e^{\sin x\ln x}$. Then
+          \[
+            \frac{d}{dx}x^{\sin x}=e^{\sin x\ln x}\cdot
+            \frac{d}{dx}\bigl(\sin x\ln x\bigr)
+            =x^{\sin x}\Bigl(\cos x\ln x+\frac{\sin x}{x}\Bigr).
+          \]
+        \item Write $x^{\ln x}=e^{(\ln x)^2}$. Then
+          \[
+            \frac{d}{dx}x^{\ln x}=e^{(\ln x)^2}\cdot\frac{2\ln x}{x}
+            =\frac{2\ln x}{x}\,x^{\ln x}.
+          \]
+      \end{enumerate}
+    \end{solution}
+
+  \item Using the $\varepsilon$--$\delta$ definition, prove that
+    $\displaystyle\lim_{x\to2}x^2=4$.
+
+    \begin{solution}
+      Note that $|x^2-4|=|x-2|\,|x+2|$. If $|x-2|<1$, then $1<x<3$, so
+      $|x+2|<5$.
+
+      Let $\varepsilon>0$, and set
+      $\delta=\min\bigl(1,\frac\varepsilon5\bigr)$. If $0<|x-2|<\delta$,
+      then $|x-2|<1$, so $|x+2|<5$, and also $|x-2|<\frac\varepsilon5$.
+      Therefore
+      \[
+        |x^2-4|=|x-2|\,|x+2|<\frac\varepsilon5\cdot5=\varepsilon.
+      \]
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\sec^3x\,dx$.
+
+    \begin{solution}
+      Call the integral $I$. Integrate by parts with $u=\sec x$ and
+      $dv=\sec^2x\,dx$, so $du=\sec x\tan x\,dx$ and $v=\tan x$:
+      \begin{align*}
+        I&=\sec x\tan x-\int\sec x\tan^2x\,dx
+          =\sec x\tan x-\int\sec x\bigl(\sec^2x-1\bigr)\,dx\\
+         &=\sec x\tan x-I+\int\sec x\,dx
+          =\sec x\tan x-I+\ln|\sec x+\tan x|.
+      \end{align*}
+      Solving for $I$,
+      \[
+        \int\sec^3x\,dx=\frac12\bigl(\sec x\tan x+\ln|\sec x+\tan x|\bigr)+C.
+      \]
+    \end{solution}
+
+  \item Suppose $f$ is continuous and $\displaystyle\int_0^{x^2}f(t)\,dt=x^3$
+    for all $x\ge0$. Find $f(4)$.
+
+    \begin{solution}
+      Differentiate both sides. By the Fundamental Theorem of Calculus and
+      the chain rule,
+      \[
+        f\bigl(x^2\bigr)\cdot2x=3x^2,
+      \]
+      so $f(x^2)=\frac32x$ for $x>0$. Taking $x=2$ gives $f(4)=3$.
+    \end{solution}
+
+  \item Find the area of the region between $y=\sin x$ and $y=\cos x$ for
+    $0\le x\le\frac\pi2$.
+
+    \begin{solution}
+      The curves cross at $x=\frac\pi4$. We have $\cos x\ge\sin x$ on
+      $[0,\frac\pi4]$ and $\sin x\ge\cos x$ on $[\frac\pi4,\frac\pi2]$, so
+      \begin{align*}
+        A&=\int_0^{\pi/4}(\cos x-\sin x)\,dx
+          +\int_{\pi/4}^{\pi/2}(\sin x-\cos x)\,dx\\
+         &=\Bigl[\sin x+\cos x\Bigr]_0^{\pi/4}
+          +\Bigl[-\cos x-\sin x\Bigr]_{\pi/4}^{\pi/2}
+         =\bigl(\sqrt2-1\bigr)+\bigl(-1+\sqrt2\bigr)=2\sqrt2-2.
+      \end{align*}
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{dx}{x^2(x+1)}$.
+
+    \begin{solution}
+      Write
+      $\dfrac{1}{x^2(x+1)}=\dfrac Ax+\dfrac{B}{x^2}+\dfrac{C}{x+1}$, so
+      $1=Ax(x+1)+B(x+1)+Cx^2$. Setting $x=0$ gives $B=1$, and setting
+      $x=-1$ gives $C=1$. Comparing the coefficients of $x^2$ gives $A+C=0$,
+      so $A=-1$. Hence
+      \[
+        \int\frac{dx}{x^2(x+1)}
+        =\int\Bigl(-\frac1x+\frac1{x^2}+\frac1{x+1}\Bigr)\,dx
+        =-\ln|x|-\frac1x+\ln|x+1|+C.
+      \]
+    \end{solution}
+
+  \item Express each limit as a definite integral, then evaluate it.
+    \begin{enumerate}[label=(\alph*)]
+      \item $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1n\sqrt{1+\frac kn}$
+      \item $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2}$
+      \item $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{1}{n+k}$
+      \item $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{k^3}{n^4}$
+    \end{enumerate}
+
+    \begin{solution}
+      Each is a right Riemann sum on $[0,1]$ with $\Delta x=\frac1n$ and
+      $x_k=\frac kn$.
+      \begin{enumerate}[label=(\alph*)]
+        \item $\displaystyle\int_0^1\sqrt{1+x}\,dx
+          =\Bigl[\frac23(1+x)^{3/2}\Bigr]_0^1=\frac23\bigl(2\sqrt2-1\bigr)$.
+        \item Since $\dfrac{n}{n^2+k^2}=\dfrac1n\cdot\dfrac{1}{1+(k/n)^2}$,
+          the limit is
+          $\displaystyle\int_0^1\frac{dx}{1+x^2}=\arctan1=\frac\pi4$.
+        \item Since $\dfrac1{n+k}=\dfrac1n\cdot\dfrac{1}{1+k/n}$, the limit
+          is $\displaystyle\int_0^1\frac{dx}{1+x}=\ln2$.
+        \item Since $\dfrac{k^3}{n^4}=\dfrac1n\Bigl(\dfrac kn\Bigr)^3$, the
+          limit is $\displaystyle\int_0^1x^3\,dx=\frac14$.
+      \end{enumerate}
+    \end{solution}
+
+  \item Let $R$ be the region under $y=\ln x$ and above the $x$-axis for
+    $1\le x\le e$. Find the volume of the solid formed by revolving $R$ about
+    the $x$-axis.
+
+    \begin{solution}
+      By disks, $V=\pi\displaystyle\int_1^e(\ln x)^2\,dx$. Integrating by
+      parts twice (see Problem 4(c)),
+      $\int(\ln x)^2\,dx=x(\ln x)^2-2x\ln x+2x$, so
+      \[
+        V=\pi\Bigl[x(\ln x)^2-2x\ln x+2x\Bigr]_1^e
+        =\pi\bigl((e-2e+2e)-2\bigr)=\pi(e-2).
+      \]
+    \end{solution}
+
+  \item Evaluate:
+    \begin{enumerate}[label=(\alph*)]
+      \item $\displaystyle\int\frac{\ln x}{x}\,dx$
+      \item $\displaystyle\int\frac{dx}{x\ln x}$
+      \item $\displaystyle\int\tan x\,dx$
+      \item $\displaystyle\int_0^{\ln2}\frac{e^x}{1+e^x}\,dx$
+    \end{enumerate}
+
+    \begin{solution}
+      \begin{enumerate}[label=(\alph*)]
+        \item With $u=\ln x$, $du=\frac{dx}{x}$:
+          $\displaystyle\int u\,du=\frac{(\ln x)^2}{2}+C$.
+        \item With $u=\ln x$, $du=\frac{dx}{x}$:
+          $\displaystyle\int\frac{du}{u}=\ln|\ln x|+C$.
+        \item With $u=\cos x$, $du=-\sin x\,dx$:
+          $\displaystyle\int\frac{\sin x}{\cos x}\,dx=-\int\frac{du}{u}
+          =-\ln|\cos x|+C=\ln|\sec x|+C$.
+        \item With $u=1+e^x$, $du=e^x\,dx$; the bounds become $2$ and $3$:
+          $\displaystyle\int_2^3\frac{du}{u}=\ln3-\ln2=\ln\frac32$.
+      \end{enumerate}
+    \end{solution}
+
+  \item Using the $\varepsilon$--$\delta$ definition, prove that
+    $\displaystyle\lim_{x\to1}\frac1x=1$.
+
+    \begin{solution}
+      Note that $\Bigl|\dfrac1x-1\Bigr|=\dfrac{|x-1|}{|x|}$. If
+      $|x-1|<\frac12$, then $x>\frac12$, so $\dfrac1{|x|}<2$.
+
+      Let $\varepsilon>0$, and set
+      $\delta=\min\bigl(\frac12,\frac\varepsilon2\bigr)$. If
+      $0<|x-1|<\delta$, then $\frac1{|x|}<2$ and
+      $|x-1|<\frac\varepsilon2$, so
+      \[
+        \Bigl|\frac1x-1\Bigr|=\frac{|x-1|}{|x|}<\frac\varepsilon2\cdot2
+        =\varepsilon.
+      \]
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int_0^3\sqrt{9-x^2}\,dx$ using a
+    trigonometric substitution, and check your answer geometrically.
+
+    \begin{solution}
+      Let $x=3\sin\theta$ with $0\le\theta\le\frac\pi2$. Then
+      $dx=3\cos\theta\,d\theta$ and $\sqrt{9-x^2}=3\cos\theta$, because
+      $\cos\theta\ge0$; the bounds become $0$ and $\frac\pi2$. So
+      \[
+        \int_0^3\sqrt{9-x^2}\,dx=9\int_0^{\pi/2}\cos^2\theta\,d\theta
+        =9\int_0^{\pi/2}\frac{1+\cos2\theta}{2}\,d\theta
+        =9\Bigl[\frac\theta2+\frac{\sin2\theta}{4}\Bigr]_0^{\pi/2}
+        =\frac{9\pi}{4}.
+      \]
+      Geometrically, the region under $y=\sqrt{9-x^2}$ for $0\le x\le3$ is
+      a quarter of a disk of radius $3$, whose area is
+      $\frac14\pi\cdot3^2=\frac{9\pi}{4}$.
+    \end{solution}
+
+  \item Let $\displaystyle g(x)=\int_0^x\bigl(t^2-3t+2\bigr)e^{-t}\,dt$. On
+    what intervals is $g$ increasing? Where does $g$ have local maxima and
+    minima?
+
+    \begin{solution}
+      By the Fundamental Theorem of Calculus,
+      $g'(x)=(x^2-3x+2)e^{-x}=(x-1)(x-2)e^{-x}$. Since $e^{-x}>0$, the sign
+      of $g'$ is the sign of $(x-1)(x-2)$: positive on $(-\infty,1)$,
+      negative on $(1,2)$, and positive on $(2,\infty)$.
+
+      So $g$ is increasing on $(-\infty,1]$ and on $[2,\infty)$, and
+      decreasing on $[1,2]$. It has a local maximum at $x=1$ and a local
+      minimum at $x=2$.
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{x^2+x+1}{x(x^2+1)}\,dx$.
+
+    \begin{solution}
+      Write
+      $\dfrac{x^2+x+1}{x(x^2+1)}=\dfrac Ax+\dfrac{Bx+C}{x^2+1}$, so
+      $x^2+x+1=A(x^2+1)+(Bx+C)x$. Setting $x=0$ gives $A=1$. Comparing
+      the coefficients of $x^2$ gives $A+B=1$, so $B=0$, and comparing the
+      coefficients of $x$ gives $C=1$. Hence
+      \[
+        \int\frac{x^2+x+1}{x(x^2+1)}\,dx
+        =\int\Bigl(\frac1x+\frac{1}{x^2+1}\Bigr)\,dx
+        =\ln|x|+\arctan x+C.
+      \]
+    \end{solution}
+
+  \item Use a volume of revolution to derive the formula
+    $V=\frac43\pi r^3$ for the volume of a ball of radius $r$.
+
+    \begin{solution}
+      The ball is formed by revolving the region under
+      $y=\sqrt{r^2-x^2}$, $-r\le x\le r$, about the $x$-axis. By disks,
+      \[
+        V=\int_{-r}^r\pi\bigl(r^2-x^2\bigr)\,dx
+        =\pi\Bigl[r^2x-\frac{x^3}{3}\Bigr]_{-r}^r
+        =\pi\Bigl(2r^3-\frac{2r^3}{3}\Bigr)=\frac43\pi r^3.
+      \]
+    \end{solution}
+
+  \item Find the area of the region enclosed by $y=\dfrac1x$ and
+    $y=\dfrac52-x$.
+
+    \begin{solution}
+      The curves meet when $\frac1x=\frac52-x$, that is, $2x^2-5x+2=0$, or
+      $(2x-1)(x-2)=0$. So they meet at $x=\frac12$ and $x=2$. Between these,
+      the line lies above the curve (at $x=1$, $\frac32>1$). Hence
+      \begin{align*}
+        A&=\int_{1/2}^2\Bigl(\frac52-x-\frac1x\Bigr)\,dx
+          =\Bigl[\frac52x-\frac{x^2}{2}-\ln x\Bigr]_{1/2}^2\\
+         &=\bigl(5-2-\ln2\bigr)-\Bigl(\frac54-\frac18+\ln2\Bigr)
+          =\frac{15}{8}-2\ln2.
+      \end{align*}
+    \end{solution}
+
+  \item Suppose $f$ is increasing on $[a,b]$. Show that
+    $L_n\le\displaystyle\int_a^bf(x)\,dx\le R_n$, and that
+    \[
+      R_n-L_n=\frac{\bigl(f(b)-f(a)\bigr)(b-a)}{n}.
+    \]
+    What are the analogous statements when $f$ is decreasing? Use them to
+    find how large $n$ must be to guarantee that $R_n$ approximates
+    $\displaystyle\int_1^2\frac{dx}{x}$ to within $0.001$.
+
+    \begin{solution}
+      Let $\Delta x=\frac{b-a}{n}$ and $x_k=a+k\,\Delta x$. On
+      $[x_{k-1},x_k]$ we have $f(x_{k-1})\le f(x)\le f(x_k)$, because $f$
+      is increasing. Integrating over this subinterval,
+      \[
+        f(x_{k-1})\,\Delta x\le\int_{x_{k-1}}^{x_k}f(x)\,dx
+        \le f(x_k)\,\Delta x.
+      \]
+      Summing over $k=1,\dots,n$ gives
+      $L_n\le\int_a^bf(x)\,dx\le R_n$. Also, the sum telescopes:
+      \[
+        R_n-L_n=\Delta x\sum_{k=1}^n\bigl(f(x_k)-f(x_{k-1})\bigr)
+        =\Delta x\bigl(f(x_n)-f(x_0)\bigr)
+        =\frac{\bigl(f(b)-f(a)\bigr)(b-a)}{n}.
+      \]
+      If $f$ is decreasing, the same argument with the inequalities
+      reversed gives $R_n\le\int_a^bf(x)\,dx\le L_n$ and
+      $L_n-R_n=\frac{(f(a)-f(b))(b-a)}{n}$.
+
+      In either case, the integral lies between $L_n$ and $R_n$, so
+      $\bigl|R_n-\int_a^bf(x)\,dx\bigr|\le\frac{|f(b)-f(a)|(b-a)}{n}$.
+      For $f(x)=\frac1x$ on $[1,2]$, this bound is
+      $\frac{(1-\frac12)\cdot1}{n}=\frac{1}{2n}$, which is at most $0.001$
+      when $n\ge500$.
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{e^x}{e^{2x}-3e^x+2}\,dx$.
+
+    \begin{solution}
+      Let $u=e^x$, so $du=e^x\,dx$. The integral becomes
+      $\displaystyle\int\frac{du}{u^2-3u+2}=\int\frac{du}{(u-1)(u-2)}$.
+      Write $\dfrac{1}{(u-1)(u-2)}=\dfrac{A}{u-1}+\dfrac{B}{u-2}$, so
+      $1=A(u-2)+B(u-1)$. Setting $u=1$ gives $A=-1$, and setting $u=2$
+      gives $B=1$. Hence
+      \[
+        \int\frac{du}{(u-1)(u-2)}=\ln|u-2|-\ln|u-1|+C
+        =\ln\biggl|\frac{e^x-2}{e^x-1}\biggr|+C.
+      \]
+    \end{solution}
+
+  \item Using the $\varepsilon$--$\delta$ definition, prove that
+    $\displaystyle\lim_{x\to4}\sqrt x=2$.
+
+    \begin{solution}
+      For $x\ge0$,
+      \[
+        |\sqrt x-2|=\frac{|x-4|}{\sqrt x+2}\le\frac{|x-4|}{2}.
+      \]
+      Let $\varepsilon>0$, and set $\delta=\min(4,2\varepsilon)$. (Taking
+      $\delta\le4$ guarantees that $x>0$, so $\sqrt x$ is defined.) If
+      $0<|x-4|<\delta$, then
+      \[
+        |\sqrt x-2|\le\frac{|x-4|}{2}<\frac{2\varepsilon}{2}=\varepsilon.
+      \]
+    \end{solution}
+
+  \item Use a volume of revolution to derive the formula
+    $V=\frac13\pi r^2h$ for the volume of a cone of radius $r$ and height
+    $h$.
+
+    \begin{solution}
+      The cone is formed by revolving the region under the line
+      $y=\frac rhx$, $0\le x\le h$, about the $x$-axis. By disks,
+      \[
+        V=\int_0^h\pi\Bigl(\frac rhx\Bigr)^2\,dx
+        =\frac{\pi r^2}{h^2}\Bigl[\frac{x^3}{3}\Bigr]_0^h
+        =\frac13\pi r^2h.
+      \]
+    \end{solution}
+
+  \item Find the equation of the tangent line to the curve
+    $\displaystyle y=\int_1^x\sqrt{1+t^3}\,dt$ at $x=1$.
+
+    \begin{solution}
+      At $x=1$ the integral is over an interval of length zero, so $y=0$.
+      By the Fundamental Theorem of Calculus, $y'=\sqrt{1+x^3}$, so the
+      slope at $x=1$ is $\sqrt2$. The tangent line is $y=\sqrt2\,(x-1)$.
+    \end{solution}
+
+  \item Evaluate $\displaystyle\int\frac{dx}{x^3+x}$.
+
+    \begin{solution}
+      Since $x^3+x=x(x^2+1)$, write
+      $\dfrac{1}{x(x^2+1)}=\dfrac Ax+\dfrac{Bx+C}{x^2+1}$, so
+      $1=A(x^2+1)+(Bx+C)x$. Setting $x=0$ gives $A=1$. Comparing the
+      coefficients of $x^2$ gives $A+B=0$, so $B=-1$, and comparing the
+      coefficients of $x$ gives $C=0$. Hence
+      \[
+        \int\frac{dx}{x^3+x}=\int\Bigl(\frac1x-\frac{x}{x^2+1}\Bigr)\,dx
+        =\ln|x|-\frac12\ln\bigl(x^2+1\bigr)+C.
+      \]
+    \end{solution}
+
+  \item Write $\displaystyle\int_1^3x^3\,dx$ as a limit of right Riemann
+    sums, in sigma notation. Then evaluate the limit. You may use
+    \[
+      \sum_{k=1}^nk=\frac{n(n+1)}{2},\qquad
+      \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6},\qquad
+      \sum_{k=1}^nk^3=\Bigl(\frac{n(n+1)}{2}\Bigr)^2.
+    \]
+
+    \begin{solution}
+      With $\Delta x=\frac2n$ and $x_k=1+\frac{2k}{n}$,
+      \[
+        \int_1^3x^3\,dx=\lim_{n\to\infty}\sum_{k=1}^n
+        \Bigl(1+\frac{2k}{n}\Bigr)^3\frac2n.
+      \]
+      Expanding,
+      $\bigl(1+\frac{2k}{n}\bigr)^3=1+\frac{6k}{n}+\frac{12k^2}{n^2}
+      +\frac{8k^3}{n^3}$, so
+      \begin{align*}
+        R_n&=\frac2n\Bigl(n+\frac6n\sum_{k=1}^nk
+          +\frac{12}{n^2}\sum_{k=1}^nk^2+\frac8{n^3}\sum_{k=1}^nk^3\Bigr)\\
+        &=2+\frac{6(n+1)}{n}+\frac{4(n+1)(2n+1)}{n^2}
+          +\frac{4(n+1)^2}{n^2}.
+      \end{align*}
+      As $n\to\infty$, this tends to $2+6+8+4=20$. (Check:
+      $\bigl[\frac{x^4}{4}\bigr]_1^3=\frac{81-1}{4}=20$.)
+    \end{solution}
+
+  \item Show that the area enclosed by the ellipse
+    $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ is $\pi ab$.
+
+    \begin{solution}
+      The upper half of the ellipse is $y=\frac ba\sqrt{a^2-x^2}$. By
+      symmetry, the area is four times the area in the first quadrant:
+      \[
+        A=4\int_0^a\frac ba\sqrt{a^2-x^2}\,dx.
+      \]
+      Let $x=a\sin\theta$ with $0\le\theta\le\frac\pi2$, so
+      $dx=a\cos\theta\,d\theta$ and $\sqrt{a^2-x^2}=a\cos\theta$. Then
+      \[
+        A=\frac{4b}{a}\int_0^{\pi/2}a^2\cos^2\theta\,d\theta
+        =4ab\int_0^{\pi/2}\frac{1+\cos2\theta}{2}\,d\theta
+        =4ab\cdot\frac\pi4=\pi ab.
+      \]
+    \end{solution}
+
+  \item Suppose $f$ is continuous on $[0,1]$ and
+    $\displaystyle\int_0^xf(t)\,dt=\int_x^1f(t)\,dt$ for every
+    $x\in[0,1]$. Prove that $f(x)=0$ for all $x$.
+
+    \begin{solution}
+      Since $\int_x^1f=\int_0^1f-\int_0^xf$, the hypothesis says
+      \[
+        2\int_0^xf(t)\,dt=\int_0^1f(t)\,dt
+      \]
+      for every $x$. The right side is a constant. Differentiating with the
+      Fundamental Theorem of Calculus gives $2f(x)=0$ for every $x$ in
+      $(0,1)$. Since $f$ is continuous, also
+      $f(0)=\lim_{x\to0^+}f(x)=0$ and $f(1)=\lim_{x\to1^-}f(x)=0$.
+    \end{solution}
+
+  \item Find the number $c$ such that the horizontal line $y=c$ divides the
+    region enclosed by $y=x^2$ and $y=4$ into two regions of equal area.
+
+    \begin{solution}
+      For $0<c\le4$, the part of the region lying below $y=c$ is between
+      $y=x^2$ and $y=c$ for $-\sqrt c\le x\le\sqrt c$. Its area is
+      \[
+        \int_{-\sqrt c}^{\sqrt c}\bigl(c-x^2\bigr)\,dx
+        =2\Bigl(c^{3/2}-\frac{c^{3/2}}{3}\Bigr)=\frac43c^{3/2}.
+      \]
+      Taking $c=4$ gives the whole region, with area
+      $\frac43\cdot8=\frac{32}{3}$. So we need
+      $\frac43c^{3/2}=\frac{16}{3}$, that is, $c^{3/2}=4$, which gives
+      $c=4^{2/3}=\sqrt[3]{16}$.
+    \end{solution}
+\end{enumerate}
+
+\end{document}
