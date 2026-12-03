@@ -78,12 +78,10 @@ work on the last page with the problem number.
     \hline
     1 & 10 (+5) & \\ \hline
     2 & 15 & \\ \hline
-    3 & 20 & \\ \hline
-    4 & 10 & \\ \hline
-    5 & 10 & \\ \hline
-    6 & 10 & \\ \hline
-    7 & 10 & \\ \hline
-    8 & 15 (+5) & \\ \hline
+    3 & 25 & \\ \hline
+    4 & 15 & \\ \hline
+    5 & 15 & \\ \hline
+    6 & 20 (+5) & \\ \hline
     \textbf{Total} & 100 & \\ \hline
   \end{tabular}
 \end{center}
@@ -165,7 +163,7 @@ work on the last page with the problem number.
     \end{enumerate}
     \newpage
 
-  \item \points{20}
+  \item \points{25}
     For $-\frac\pi2\le x\le\frac\pi2$, let
     \(
       F(x)=\int_0^{\sin x}\sqrt{1-t^2}\,dt.
@@ -184,8 +182,9 @@ work on the last page with the problem number.
           because $\cos x\ge0$ for $-\frac\pi2\le x\le\frac\pi2$.
         \end{solution}
         \vfill
+        \newpage
 
-      \item \points{5} Find a formula for $F(x)$ that does not involve an
+      \item \points{10} Find a formula for $F(x)$ that does not involve an
         integral.
 
         \begin{solution}
@@ -217,27 +216,7 @@ work on the last page with the problem number.
     \end{enumerate}
     \newpage
 
-  \item \points{10}
-    Find the area of the region enclosed by the curves $x=y^2$ and
-    $x=y+2$.
-
-    \begin{solution}
-      The curves meet where $y^2=y+2$, that is, $(y-2)(y+1)=0$, so at
-      $y=-1$ and $y=2$ (the points $(1,-1)$ and $(4,2)$). For $-1<y<2$, the
-      line is to the right of the parabola (at $y=0$: $2>0$). Integrating in
-      $y$,
-      \[
-        A=\int_{-1}^{2}\bigl(y+2-y^2\bigr)\,dy
-         =\Bigl[\frac{y^2}{2}+2y-\frac{y^3}{3}\Bigr]_{-1}^{2}
-         =\frac{10}{3}-\Bigl(-\frac76\Bigr)=\frac92.
-      \]
-      (Integrating in $x$ also works, but needs two integrals:
-      $\int_0^1 2\sqrt x\,dx+\int_1^4\bigl(\sqrt x-(x-2)\bigr)\,dx
-      =\frac43+\frac{19}{6}=\frac92$.)
-    \end{solution}
-    \workspace
-
-  \item \points{10}
+  \item \points{15}
     \begin{enumerate}[label=(\alph*)]
       \item \points{5} Using the definition
         \(
@@ -254,7 +233,7 @@ work on the last page with the problem number.
         \end{solution}
         \vfill
 
-      \item \points{5} Use part (a) to show that for every positive integer
+      \item \points{10} Use part (a) to show that for every positive integer
         $n$,
         \[
           \Bigl(1+\frac1n\Bigr)^n\le e.
@@ -274,7 +253,7 @@ work on the last page with the problem number.
     \end{enumerate}
     \newpage
 
-  \item \points{10}
+  \item \points{15}
     Evaluate
     \[
       \int_0^1x\arctan x\,dx.
@@ -300,33 +279,7 @@ work on the last page with the problem number.
     \end{solution}
     \workspace
 
-  \item \points{10}
-    Evaluate
-    \[
-      \int_0^1\sqrt{2x-x^2}\,dx.
-    \]
-
-    \begin{solution}
-      Completing the square, $2x-x^2=1-(x-1)^2$. Let $u=x-1$, so $du=dx$;
-      the bounds become $-1$ and $0$:
-      \[
-        \int_0^1\sqrt{2x-x^2}\,dx=\int_{-1}^{0}\sqrt{1-u^2}\,du.
-      \]
-      Let $u=\sin\theta$ with $-\frac\pi2\le\theta\le0$, so
-      $du=\cos\theta\,d\theta$, and $\sqrt{1-u^2}=\cos\theta$ since
-      $\cos\theta\ge0$ on this interval. Then
-      \[
-        \int_{-1}^{0}\sqrt{1-u^2}\,du=\int_{-\pi/2}^{0}\cos^2\theta\,d\theta
-        =\frac12\Bigl[\theta+\frac12\sin2\theta\Bigr]_{-\pi/2}^{0}
-        =\frac12\cdot\frac\pi2=\frac\pi4.
-      \]
-      (Check: $y=\sqrt{2x-x^2}$ is the upper half of the circle
-      $(x-1)^2+y^2=1$, and the region under it for $0\le x\le1$ is a quarter
-      of a disk of radius $1$.)
-    \end{solution}
-    \workspace
-
-  \item (15 points, plus 5 points extra credit)
+  \item (20 points, plus 5 points extra credit)
     For $b>1$, let $R_b$ be the region bounded by the curve
     $y=\dfrac{1}{\sqrt{x(x+1)}}$, the $x$-axis, and the lines $x=1$ and
     $x=b$ (see the figure).
@@ -349,7 +302,7 @@ work on the last page with the problem number.
     \end{center}
 
     \begin{enumerate}[label=(\alph*)]
-      \item \points{10} Find the volume $V(b)$ of the solid formed by
+      \item \points{15} Find the volume $V(b)$ of the solid formed by
         revolving $R_b$ about the $x$-axis.
 
         \begin{solution}
@@ -368,7 +321,8 @@ work on the last page with the problem number.
                 =\pi\ln\frac{2b}{b+1}.
           \]
         \end{solution}
-        \vspace{\stretch{2}}
+        \vfill
+        \newpage
 
       \item \points{5} Find $\displaystyle\lim_{b\to\infty}V(b)$.
 
